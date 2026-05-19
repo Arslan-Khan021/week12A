@@ -1,0 +1,24 @@
+name: wf_deb_pr
+on:
+  pull_request:
+    branches:
+      - develop
+jobs:
+  pr_dev_job:
+    runs-on: ubuntu-Latest
+    steps:
+      - name: Welcome Step
+        run: echo "Welcome to the PR workflow for the develop branch!"
+      - name: Job 1 second step
+        run: echo "This is the second step of Job 1." 
+  second_job:
+    runs-on: ubuntu-Latest
+    steps:
+      - name: Clone Repository
+        uses: actions/checkout@v6
+      - name: See Branches
+        run: git branch 
+      - name: Git and Node Version
+        run: |
+          git --version
+          node --version
